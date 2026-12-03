@@ -1,4 +1,4 @@
-# Mallki, versión 2
+# Mallki
 
 Marketplace B2B para cocinas (MYPE gastronómicas) y proveedores de abarrotes secos y envases de Lima Centro. Proyecto académico de la Facultad de Ingeniería Industrial y de Sistemas de la UNI, curso de Modelo del Sistema Viable.
 

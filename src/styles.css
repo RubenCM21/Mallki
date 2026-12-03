@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-papel font-sans text-[14.5px] leading-relaxed text-tinta antialiased; }
+  h1, h2, h3, h4 { @apply font-titulo text-tinta; letter-spacing: -0.015em; text-wrap: balance; }
+  h1 { @apply text-[26px] font-bold leading-tight sm:text-[30px]; }
+  h2 { @apply text-[19px] font-semibold leading-snug; }
+  h3 { @apply text-[16px] font-semibold leading-snug; }
+  a { @apply no-underline; }
+  :focus-visible { outline: 3px solid #D9971E; outline-offset: 2px; border-radius: 6px; }
+  input, select, textarea, button { font: inherit; }
+  summary { cursor: pointer; }
+  table { border-collapse: collapse; }
+  /* Sin esto, una celda de rejilla no puede ser más angosta que su contenido y desborda en el celular. */
+  .grid > * { min-width: 0; }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-[40px] items-center justify-center gap-2 rounded-control px-4 text-[14px] font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primario { @apply btn bg-mallki-600 text-blanco hover:bg-mallki-700 active:bg-mallki-800; }
+  .btn-secundario { @apply btn bg-blanco text-mallki-700 shadow-tarjeta hover:bg-mallki-50; }
+  .btn-suave { @apply btn bg-mallki-50 text-mallki-700 hover:bg-mallki-100; }
+  .btn-texto { @apply btn min-h-[32px] px-2 text-mallki-600 hover:bg-mallki-50; }
+  .btn-peligro { @apply btn bg-rojo text-blanco hover:opacity-90; }
+  .btn-maiz { @apply btn bg-maiz-500 text-mallki-950 hover:bg-maiz-300; }
+  .btn-chico { @apply min-h-[32px] px-3 text-[13px]; }
+  .btn-grande { @apply min-h-[48px] px-6 text-[15px]; }
+
+  .tarjeta { @apply rounded-tarjeta bg-blanco shadow-tarjeta; }
+
+  .control { @apply min-h-[40px] w-full rounded-control border border-linea bg-blanco px-3 text-[14px] text-tinta placeholder:text-piedra/70 focus:border-mallki-400 focus:outline-none focus:ring-2 focus:ring-mallki-200 disabled:bg-papel; }
+  textarea.control { @apply py-2; }
+  select.control { @apply pr-8; }
+
+  /* Los textos solo para lectores de pantalla no deben ensanchar la página desde una tabla con desplazamiento. */
+  .overflow-x-auto { position: relative; }
+  .tabla { @apply w-full text-left text-[13.5px]; }
+  .tabla th { @apply border-b border-linea px-3 py-2 text-[12.5px] font-semibold text-piedra; }
+  .tabla td { @apply border-b border-linea/70 px-3 py-2.5 align-top; }
+  @media (max-width: 640px) { .tabla.compacta td { @apply px-2 py-2 text-[12.5px]; } .tabla.compacta th { @apply px-2; } }
+  .tabla tbody tr:last-child td { @apply border-b-0; }
+
+  .cifra { font-variant-numeric: tabular-nums; }
+  .precio { @apply whitespace-nowrap font-titulo font-bold tabular-nums; letter-spacing: -0.02em; }
+
+  .enlace { @apply font-semibold text-mallki-600 underline decoration-mallki-200 underline-offset-2 hover:decoration-mallki-600; }
+
+  .esqueleto { @apply animate-brillo rounded-control; background: linear-gradient(90deg, #E8ECE8 0%, #F5F7F4 50%, #E8ECE8 100%); background-size: 800px 100%; }
+
+  /* Ficha de despacho: talón perforado con dos muescas. */
+  .talon { position: relative; border-top: 2px dashed #DFE5E0; }
+  .talon::before, .talon::after {
+    content: ''; position: absolute; top: -10px; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--muesca, #F4F6F3); box-shadow: inset 0 0 0 1px #DFE5E0;
+  }
+  .talon::before { left: -9px; clip-path: inset(0 0 0 50%); }
+  .talon::after { right: -9px; clip-path: inset(0 50% 0 0); }
+}
+
+@layer utilities {
+  .barra-fina { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.28) transparent; }
+  .sin-barra { scrollbar-width: none; }
+  .sin-barra::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  .no-imprimir { display: none !important; }
+  body.imprimiendo * { visibility: hidden; }
+  body.imprimiendo .solo-impresion, body.imprimiendo .solo-impresion * { visibility: visible; }
+  body.imprimiendo .solo-impresion { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; }
+}

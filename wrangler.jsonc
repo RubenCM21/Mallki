@@ -1,0 +1,25 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "mallki-demo",
+	"main": "server/index.mjs",
+	"compatibility_date": "2026-11-09",
+	"compatibility_flags": ["nodejs_compat"],
+	"workers_dev": true,
+	"preview_urls": false,
+	"vars": { "DEMO_RESET_ENABLED": "true" },
+	"triggers": { "crons": ["*/15 * * * *"] },
+	"assets": {
+		"directory": "./dist",
+		"run_worker_first": [
+			"/api/*"
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "mallki-demo",
+			"database_id": "799e321e-11df-4e41-8997-64cd7d9368fb",
+			"migrations_dir": "./migrations"
+		}
+	]
+}
